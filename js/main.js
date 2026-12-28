@@ -1,3 +1,12 @@
+// 1 день, 2 дня, 5 дней, 11 дней, 21 день
+function dayWord(number) {
+  const last = number % 10;
+  const lastTwo = number % 100;
+  if (last === 1 && lastTwo !== 11) return 'день';
+  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'дня';
+  return 'дней';
+}
+
 $().ready(function () {
 
   let priceTT = 0;
@@ -85,7 +94,7 @@ $().ready(function () {
       }
     });
     $("#total").val(total + ' ₽');
-    $("#period").val(period + ' дней');
+    $("#period").val(period + ' ' + dayWord(period));
 
     if (priceTT >= 0) $('.priceTT').text(priceTT); else $('.priceTT').text(0);
     if (priceCMS >= 0) $('.priceCMS').text(priceCMS); else $('.priceCMS').text(0);
@@ -177,7 +186,7 @@ $().ready(function () {
     });
 
     $("#total").val(total + ' ₽');
-    $("#period").val(period + ' дней');
+    $("#period").val(period + ' ' + dayWord(period));
 
     if (priceTT >= 0) $('.priceTT').text(priceTT); else $('.priceTT').text(0);
     if (priceCMS >= 0) $('.priceCMS').text(priceCMS); else $('.priceCMS').text(0);
@@ -263,7 +272,7 @@ $().ready(function () {
             }
           });
           $("#total").val(total + ' ₽');
-          $("#period").val(period + ' дней');
+          $("#period").val(period + ' ' + dayWord(period));
 
           if (priceTT >= 0) $('.priceTT').text(priceTT); else $('.priceTT').text(0);
           if (priceCMS >= 0) $('.priceCMS').text(priceCMS); else $('.priceCMS').text(0);
@@ -351,7 +360,7 @@ $().ready(function () {
           if (priceSEO >= 0) $('.priceSEO').text(priceSEO); else $('.priceSEO').text(0);
           if (priceAdd >= 0) $('.priceAdd').text(priceAdd); else $('.priceAdd').text(0);
           $("#total").val(total + ' ₽');
-          $("#period").val(period + ' дней');
+          $("#period").val(period + ' ' + dayWord(period));
 
         });
       }
